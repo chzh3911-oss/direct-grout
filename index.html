@@ -301,7 +301,31 @@ td { color: var(--ink-muted); }
   margin-top: 14px; padding: 12px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line);
   font-size: 0.84rem; color: var(--ink); white-space: pre-wrap; word-break: break-word; line-height: 1.55; user-select: all;
 }
-.inquiry-actions { margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.inquiry-cta-hint {
+  margin-top: 14px; margin-bottom: 8px; text-align: center;
+  font-size: 0.78rem; font-weight: 600; color: var(--accent);
+}
+.inquiry-actions {
+  display: grid; grid-template-columns: 1.2fr 1.15fr 0.85fr; gap: 8px; align-items: stretch;
+}
+.inquiry-actions .btn {
+  width: 100%; min-height: 50px; padding: 0 8px; border-radius: 10px;
+  font-size: 0.86rem; font-weight: 700; gap: 5px; white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+  transition: transform 0.1s ease, box-shadow 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+}
+.inquiry-actions .btn:hover { box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14); }
+.inquiry-actions .btn:active { transform: scale(0.96); }
+.inquiry-actions .btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+.inquiry-actions .btn-kakao {
+  background: #fee500; color: #191919; border-color: #f0d700;
+}
+.inquiry-actions .btn-kakao:hover { background: #f5dc00; }
+.inquiry-actions .btn-call {
+  background: var(--surface-elev); color: var(--ink); border: 1.5px solid var(--line-strong);
+}
+.inquiry-actions .btn-call:hover { border-color: var(--accent); background: var(--accent-bg); }
+.inquiry-actions.two-col { grid-template-columns: 1fr 1fr; }
 .copy-feedback { font-size: 0.82rem; font-weight: 600; color: var(--accent); }
 
 .faq-list { margin-top: 16px; border-top: 1px solid var(--line); }
@@ -655,10 +679,20 @@ footer strong { color: var(--ink); }
           <textarea id="reqInput" placeholder="예: 욕실 2곳과 현관 위주, 방문 가능 시간대, 궁금하신 점 등을 자유롭게 적어 주세요."></textarea>
         </div>
         <div class="preview-msg" id="previewMsg"></div>
+        <div class="inquiry-cta-hint">아래 버튼을 눌러 작성한 내용으로 바로 문의하세요 ↓</div>
         <div class="inquiry-actions">
-          <a class="btn btn-primary" id="smsBtn" href="sms:010-5877-3911">문자로 보내기</a>
-          <a class="btn btn-secondary" href="https://open.kakao.com/o/s2dBwu3i" target="_blank" rel="noopener">카톡 오픈채팅</a>
-          <a class="btn btn-secondary" href="tel:010-5877-3911">전화</a>
+          <a class="btn btn-primary" id="smsBtn" href="sms:010-5877-3911">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            문자 보내기
+          </a>
+          <a class="btn btn-kakao" href="https://open.kakao.com/o/s2dBwu3i" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.477 3 2 6.582 2 11c0 2.86 1.88 5.367 4.714 6.79-.154.544-.993 3.504-1.028 3.73-.047.302.111.298.234.217.096-.064 3.835-2.606 4.462-3.035.524.075 1.064.115 1.618.115 5.523 0 10-3.582 10-8S17.523 3 12 3z"/></svg>
+            카톡 문의
+          </a>
+          <a class="btn btn-call" href="tel:010-5877-3911">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            전화
+          </a>
         </div>
       </div>
     </div>
