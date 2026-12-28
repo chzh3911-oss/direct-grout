@@ -100,10 +100,13 @@ body {
 
 .top-nav { display: flex; align-items: center; gap: 4px; }
 .top-link {
-  font-size: 0.84rem; font-weight: 500; color: var(--ink-muted); text-decoration: none;
-  padding: 8px 9px; border-radius: 6px; min-height: 44px; display: inline-flex; align-items: center; white-space: nowrap;
+  font-size: 0.83rem; font-weight: 600; color: var(--ink-muted); text-decoration: none;
+  padding: 6px 11px; border-radius: 999px; min-height: 36px; display: inline-flex; align-items: center; white-space: nowrap;
+  border: 1px solid transparent;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.1s ease;
 }
-.top-link:active { background: var(--surface); color: var(--ink); }
+.top-link:hover { background: var(--surface); border-color: var(--line); color: var(--ink); }
+.top-link:active { background: var(--accent-bg); border-color: var(--accent); color: var(--accent); transform: scale(0.96); }
 
 .hero { padding: 34px 0 30px; border-bottom: 1px solid var(--line); }
 .hero-grid { display: grid; grid-template-columns: 1fr; gap: 26px; align-items: center; }
@@ -147,13 +150,15 @@ body {
 .grout-photo-box.zoomed .grout-photo { transform: scale(1.62); }
 
 .zoom-toggle {
-  position: absolute; left: 12px; bottom: 12px; z-index: 3; width: 38px; height: 38px; padding: 0;
-  border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.36);
-  background: rgba(15, 17, 21, 0.56); color: #f8fafc;
+  position: absolute; left: 12px; bottom: 12px; z-index: 3; width: 40px; height: 40px; padding: 0;
+  border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, 0.7);
+  background: rgba(15, 17, 21, 0.68); color: #f8fafc;
   backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
   cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
-  transition: transform 0.12s ease;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.28);
+  transition: transform 0.12s ease, background 0.16s ease;
 }
+.zoom-toggle:hover { background: rgba(36, 52, 71, 0.9); }
 .zoom-toggle svg { width: 18px; height: 18px; display: block; }
 .zoom-toggle:active { transform: scale(0.92); }
 
@@ -163,6 +168,11 @@ body {
   backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); pointer-events: none;
 }
 
+.grout-hint-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 8px 12px; background: var(--accent-bg); border-top: 1px solid var(--line);
+  font-size: 0.74rem; font-weight: 600; color: var(--accent);
+}
 .grout-controls { background: var(--surface-elev); border-top: 1px solid var(--line); }
 .grout-row {
   display: grid; grid-template-columns: 62px 1fr; align-items: center; gap: 8px;
@@ -172,12 +182,16 @@ body {
 .grout-row-label { font-size: 0.74rem; font-weight: 700; color: var(--ink-soft); white-space: nowrap; }
 .grout-opts { display: flex; gap: 6px; min-width: 0; }
 .g-opt {
-  flex: 1; min-width: 0; min-height: 36px; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
-  padding: 0 6px; border-radius: 6px; border: 1px solid var(--line-strong);
-  background: var(--bg); color: var(--ink-muted); font-family: var(--font-body);
+  flex: 1; min-width: 0; min-height: 38px; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  padding: 0 6px; border-radius: 8px; border: 1.5px solid var(--line-strong);
+  background: var(--surface-elev); color: var(--ink-muted); font-family: var(--font-body);
   font-size: 0.73rem; font-weight: 600; cursor: pointer; white-space: nowrap;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+  transition: transform 0.1s ease, background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, color 0.16s ease;
 }
-.g-opt.active { background: var(--accent-bg); border-color: var(--accent); color: var(--accent); }
+.g-opt:hover { border-color: var(--accent); color: var(--ink); }
+.g-opt:active { transform: scale(0.95); }
+.g-opt.active { background: var(--accent-bg); border-color: var(--accent); color: var(--accent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 25%, transparent); }
 .swatch { width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.18); flex-shrink: 0; }
 
 .grout-note { padding: 12px 14px; font-size: 0.84rem; color: var(--ink-muted); border-top: 1px solid var(--line); word-break: keep-all; }
@@ -239,16 +253,29 @@ td { color: var(--ink-muted); }
 .site-detail { font-size: 0.86rem; color: var(--ink-muted); word-break: keep-all; }
 .site-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
 .site-tag { font-size: 0.74rem; font-weight: 600; color: var(--accent); }
-.site-link { font-size: 0.8rem; font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; min-height: 36px; display: inline-flex; align-items: center; }
+.site-link {
+  font-size: 0.78rem; font-weight: 700; color: var(--accent); text-decoration: none;
+  min-height: 34px; padding: 0 11px; border-radius: 999px;
+  border: 1px solid var(--line-strong); background: var(--bg);
+  display: inline-flex; align-items: center; gap: 4px;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+.site-link:hover { background: var(--accent-bg); border-color: var(--accent); }
+.site-link:active { transform: scale(0.96); }
 
-.check-group-label { font-size: 0.84rem; font-weight: 700; color: var(--ink); margin: 18px 0 8px; }
+.check-group-label { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.84rem; font-weight: 700; color: var(--ink); margin: 18px 0 8px; }
+.check-hint { font-size: 0.74rem; font-weight: 600; color: var(--accent); }
 .check-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
 @media (min-width: 600px) { .check-grid { grid-template-columns: 1fr 1fr; } }
 .check-item {
-  min-height: 46px; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line-strong);
-  background: var(--surface-elev); color: var(--ink); font-family: var(--font-body); font-size: 0.86rem; font-weight: 500;
+  min-height: 48px; padding: 10px 13px; border-radius: 9px; border: 1.5px solid var(--line-strong);
+  background: var(--surface-elev); color: var(--ink); font-family: var(--font-body); font-size: 0.87rem; font-weight: 500;
   text-align: left; display: flex; align-items: center; gap: 10px; cursor: pointer;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+  transition: transform 0.1s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
 }
+.check-item:hover { border-color: var(--accent); box-shadow: 0 3px 10px rgba(15, 23, 42, 0.07); }
+.check-item:active { transform: scale(0.98); }
 .check-box {
   width: 18px; height: 18px; border-radius: 4px; border: 1.5px solid var(--line-strong);
   display: inline-flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700;
@@ -265,6 +292,11 @@ td { color: var(--ink-muted); }
   width: 100%; min-height: 44px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--line-strong);
   background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 0.9rem;
 }
+.field textarea {
+  width: 100%; min-height: 76px; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line-strong);
+  background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 0.9rem; resize: vertical; line-height: 1.5;
+}
+.field-full { margin-top: 10px; }
 .preview-msg {
   margin-top: 14px; padding: 12px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line);
   font-size: 0.84rem; color: var(--ink); white-space: pre-wrap; word-break: break-word; line-height: 1.55; user-select: all;
@@ -342,6 +374,10 @@ footer strong { color: var(--ink); }
             </svg>
           </button>
           <span class="photo-badge">예시 이미지 · 실제 현장과 다를 수 있음</span>
+        </div>
+        <div class="grout-hint-bar">
+          <span>아래 버튼을 눌러 조합을 비교해 보세요</span>
+          <span>사진 탭 · 확대</span>
         </div>
         <div class="grout-controls">
           <div class="grout-row">
@@ -535,7 +571,7 @@ footer strong { color: var(--ink); }
           </div>
           <div class="site-meta">
             <span class="site-tag">에폭시 · 폴리우레아</span>
-            <a class="site-link" href="https://blog.naver.com/chzh0881/224390348085" target="_blank" rel="noopener">블로그 보기</a>
+            <a class="site-link" href="https://blog.naver.com/chzh0881/224390348085" target="_blank" rel="noopener">블로그 보기 ↗</a>
           </div>
         </article>
         <article class="site-card">
@@ -548,7 +584,7 @@ footer strong { color: var(--ink); }
           </div>
           <div class="site-meta">
             <span class="site-tag">폴리우레아 무펄</span>
-            <a class="site-link" href="https://blog.naver.com/chzh0881/224367884082" target="_blank" rel="noopener">블로그 보기</a>
+            <a class="site-link" href="https://blog.naver.com/chzh0881/224367884082" target="_blank" rel="noopener">블로그 보기 ↗</a>
           </div>
         </article>
         <article class="site-card">
@@ -561,7 +597,7 @@ footer strong { color: var(--ink); }
           </div>
           <div class="site-meta">
             <span class="site-tag">폴리우레아 펄·무펄</span>
-            <a class="site-link" href="https://blog.naver.com/chzh0881/224380688712" target="_blank" rel="noopener">블로그 보기</a>
+            <a class="site-link" href="https://blog.naver.com/chzh0881/224380688712" target="_blank" rel="noopener">블로그 보기 ↗</a>
           </div>
         </article>
         <article class="site-card">
@@ -574,7 +610,7 @@ footer strong { color: var(--ink); }
           </div>
           <div class="site-meta">
             <span class="site-tag">에폭시 · 폴리우레아</span>
-            <a class="site-link" href="https://blog.naver.com/chzh0881/224387733865" target="_blank" rel="noopener">블로그 보기</a>
+            <a class="site-link" href="https://blog.naver.com/chzh0881/224387733865" target="_blank" rel="noopener">블로그 보기 ↗</a>
           </div>
         </article>
       </div>
@@ -586,14 +622,17 @@ footer strong { color: var(--ink); }
       <h2 class="sec-title">줄눈 간편 상담 체크리스트</h2>
       <p class="sec-sub">관심 있는 항목을 눌러 두시면 문자·카톡에 바로 붙여넣을 수 있는 문의 문구를 만들어 드립니다.</p>
 
-      <div class="check-group-label">계열 · 시공 항목</div>
+      <div class="check-group-label">
+        <span>계열 · 시공 항목</span>
+        <span class="check-hint">눌러서 여러 개 선택</span>
+      </div>
       <div class="check-grid">
         <button class="check-item" data-key="gchk_poly_pearl" data-label="폴리우레아 (유광/펄)" type="button"><span class="check-box"></span>폴리우레아 (유광/펄)</button>
         <button class="check-item" data-key="gchk_poly_matte" data-label="폴리우레아 (유광/무펄)" type="button"><span class="check-box"></span>폴리우레아 (유광/무펄)</button>
         <button class="check-item" data-key="gchk_epoxy_kera" data-label="에폭시 · 이태리 마페이 케라폭시" type="button"><span class="check-box"></span>에폭시 · 이태리 마페이 케라폭시</button>
         <button class="check-item" data-key="gchk_epoxy_lion" data-label="에폭시 · 독일 쿠아리 빅라이언" type="button"><span class="check-box"></span>에폭시 · 독일 쿠아리 빅라이언</button>
-        <button class="check-item" data-key="gchk_silicone" data-label="실리콘 오염방지 코팅" type="button"><span class="check-box"></span>실리콘 오염방지 코팅</button>
-        <button class="check-item" data-key="gchk_redo" data-label="기존 줄눈 재시공 · 거주 집" type="button"><span class="check-box"></span>기존 줄눈 재시공 · 거주 집</button>
+        <button class="check-item" data-key="gchk_new" data-label="신축 · 첫입주세대" type="button"><span class="check-box"></span>신축 · 첫입주세대</button>
+        <button class="check-item" data-key="gchk_redo" data-label="기존 줄눈 재시공 · 거주세대" type="button"><span class="check-box"></span>기존 줄눈 재시공 · 거주세대</button>
       </div>
 
       <div class="inquiry-box">
@@ -611,13 +650,15 @@ footer strong { color: var(--ink); }
             <input id="dateInput" type="text" placeholder="예: 2월 초, 미정">
           </div>
         </div>
+        <div class="field field-full">
+          <label for="reqInput">요청사항 추가</label>
+          <textarea id="reqInput" placeholder="예: 욕실 2곳과 현관 위주, 방문 가능 시간대, 궁금하신 점 등을 자유롭게 적어 주세요."></textarea>
+        </div>
         <div class="preview-msg" id="previewMsg"></div>
         <div class="inquiry-actions">
           <a class="btn btn-primary" id="smsBtn" href="sms:010-5877-3911">문자로 보내기</a>
-          <button class="btn btn-secondary" id="copyBtn" type="button">문구 복사</button>
           <a class="btn btn-secondary" href="https://open.kakao.com/o/s2dBwu3i" target="_blank" rel="noopener">카톡 오픈채팅</a>
           <a class="btn btn-secondary" href="tel:010-5877-3911">전화</a>
-          <span class="copy-feedback" id="copyFeedback"></span>
         </div>
       </div>
     </div>
@@ -747,9 +788,8 @@ footer strong { color: var(--ink); }
   const aptInput = document.getElementById('aptInput');
   const sizeInput = document.getElementById('sizeInput');
   const dateInput = document.getElementById('dateInput');
+  const reqInput = document.getElementById('reqInput');
   const previewMsg = document.getElementById('previewMsg');
-  const copyBtn = document.getElementById('copyBtn');
-  const copyFeedback = document.getElementById('copyFeedback');
 
   function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -763,9 +803,11 @@ footer strong { color: var(--ink); }
     const apt = safeGet('g_apt');
     const size = safeGet('g_size');
     const dt = safeGet('g_date');
+    const req = safeGet('g_req');
     if (apt !== null) aptInput.value = apt;
     if (size !== null) sizeInput.value = size;
     if (dt !== null) dateInput.value = dt;
+    if (req !== null) reqInput.value = req;
   }
 
   const smsBtn = document.getElementById("smsBtn");
@@ -775,8 +817,10 @@ footer strong { color: var(--ink); }
     const apt = aptInput.value.trim() || '(미입력)';
     const size = sizeInput.value.trim() || '(미입력)';
     const dt = dateInput.value.trim() || '(미입력)';
+    const req = reqInput.value.trim();
     const listText = picked.length ? picked.map(x => '- ' + x).join('\n') : '- (관심 항목을 위에서 선택해 주세요)';
-    const msg = `안녕하세요, 다이렉트홈케어 줄눈 시공 문의드립니다.\n• 현장/아파트: ${apt}\n• 평수: ${size}\n• 희망 시기: ${dt}\n• 관심 항목:\n${listText}`;
+    const reqLine = req ? `\n• 요청사항: ${req}` : '';
+    const msg = `안녕하세요, 다이렉트홈 줄눈 시공 문의드립니다.\n• 현장/아파트: ${apt}\n• 평수: ${size}\n• 희망 시기: ${dt}\n• 관심 항목:\n${listText}${reqLine}`;
     previewMsg.textContent = msg;
     if (smsBtn) {
       const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
@@ -795,31 +839,8 @@ footer strong { color: var(--ink); }
     });
   });
 
-  [[aptInput, 'g_apt'], [sizeInput, 'g_size'], [dateInput, 'g_date']].forEach(([el, key]) => {
+  [[aptInput, 'g_apt'], [sizeInput, 'g_size'], [dateInput, 'g_date'], [reqInput, 'g_req']].forEach(([el, key]) => {
     el.addEventListener('input', () => { safeSet(key, el.value); updatePreview(); });
-  });
-
-  copyBtn.addEventListener('click', async () => {
-    const txt = previewMsg.textContent;
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        await navigator.clipboard.writeText(txt);
-        copyFeedback.textContent = '복사됐어요! 카톡이나 문자에 붙여넣으세요.';
-        setTimeout(() => { copyFeedback.textContent = ''; }, 3500);
-        return;
-      }
-    } catch (e) {}
-    try {
-      const range = document.createRange();
-      range.selectNodeContents(previewMsg);
-      const sel = window.getSelection();
-      sel.removeAllRanges();
-      sel.addRange(range);
-      copyFeedback.textContent = '선택됐어요! 길게 눌러 복사하세요.';
-    } catch (e) {
-      copyFeedback.textContent = '위 문구를 길게 눌러 복사해 주세요.';
-    }
-    setTimeout(() => { copyFeedback.textContent = ''; }, 4000);
   });
 
   restoreChecklist();
