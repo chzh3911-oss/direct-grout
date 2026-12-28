@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Direct HOME&INTERIOR · 줄눈</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Direct HOME&INTERIOR · 줄눈">
+<meta property="og:description" content="대구·경북·경남 입주 전문 줄눈시공. 타일×줄눈 27가지 비교와 간편 문자 문의.">
+<meta property="og:url" content="https://chzh3911-oss.github.io/direct-grout/">
+<meta property="og:image" content="https://chzh3911-oss.github.io/direct-grout/og-grout.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Direct HOME&INTERIOR · 줄눈">
+<meta name="twitter:description" content="대구·경북·경남 입주 전문 줄눈시공. 타일×줄눈 27가지 비교와 간편 문자 문의.">
+<meta name="twitter:image" content="https://chzh3911-oss.github.io/direct-grout/og-grout.jpg">
+<meta name="description" content="대구·경북·경남 입주 전문 줄눈시공. 타일×줄눈 27가지 비교와 간편 문자 문의.">
+
+<style>
+:root {
+  --bg: #f6f7f9;
+  --surface: #eceef2;
+  --surface-elev: #ffffff;
+  --line: #e0e3e8;
+  --line-strong: #c7cdd6;
+  --ink: #14171c;
+  --ink-muted: #515864;
+  --ink-soft: #6c7482;
+  --accent: #243447;
+  --accent-bg: #e9eef4;
+  --accent-ink: #ffffff;
+  --room-wall: #eef0f4;
+  --font-body: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1115;
+    --surface: #181b21;
+    --surface-elev: #1e222a;
+    --line: #2b303a;
+    --line-strong: #3e4552;
+    --ink: #edf0f5;
+    --ink-muted: #b7bfcc;
+    --ink-soft: #8d96a6;
+    --accent: #90b4df;
+    --accent-bg: #1e2938;
+    --accent-ink: #0e1218;
+    --room-wall: #1d2129;
+  }
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+  overflow-x: hidden;
+  padding-bottom: calc(96px + env(safe-area-inset-bottom));
+}
+
+.wrap { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+
+.topbar-inner { display: flex; align-items: center; justify-content: space-between; height: 58px; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 8px; min-width: 0; text-decoration: none; color: var(--ink); }
+.brand-logo { height: 26px; width: auto; display: block; flex-shrink: 0; }
+.brand-logo-dark { display: block; }
+.brand-logo-light { display: none; }
+@media (prefers-color-scheme: dark) {
+  .brand-logo-dark { display: none; }
+  .brand-logo-light { display: block; }
+}
+.footer-logo { height: 34px; width: auto; margin: 0 auto 8px; display: block; }
+.footer-logo-dark { display: block; }
+.footer-logo-light { display: none; }
+@media (prefers-color-scheme: dark) {
+  .footer-logo-dark { display: none; }
+  .footer-logo-light { display: block; }
+}
+.brand-sub { font-size: 0.78rem; font-weight: 700; color: var(--accent); padding: 2px 7px; border-radius: 999px; background: var(--accent-bg); white-space: nowrap; }
+
+.top-nav { display: flex; align-items: center; gap: 4px; }
+.top-link {
+  font-size: 0.84rem; font-weight: 500; color: var(--ink-muted); text-decoration: none;
+  padding: 8px 9px; border-radius: 6px; min-height: 44px; display: inline-flex; align-items: center; white-space: nowrap;
+}
+.top-link:active { background: var(--surface); color: var(--ink); }
+
+.hero { padding: 34px 0 30px; border-bottom: 1px solid var(--line); }
+.hero-grid { display: grid; grid-template-columns: 1fr; gap: 26px; align-items: center; }
+@media (min-width: 760px) {
+  .hero { padding: 50px 0 44px; }
+  .hero-grid { grid-template-columns: 1.04fr 0.96fr; gap: 36px; }
+}
+
+.hero-title {
+  font-size: clamp(1.85rem, 5vw, 2.55rem); font-weight: 700; line-height: 1.28;
+  letter-spacing: -0.03em; word-break: keep-all;
+}
+.hero-desc { margin-top: 14px; font-size: 0.98rem; color: var(--ink-muted); word-break: keep-all; max-width: 44ch; }
+.hero-actions { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 0 20px; border-radius: 8px;
+  font-family: var(--font-body); font-size: 0.94rem; font-weight: 600;
+  text-decoration: none; border: 1px solid transparent; cursor: pointer;
+  transition: transform 0.12s ease, background 0.2s ease, border-color 0.2s ease;
+}
+.btn:active { transform: scale(0.98); }
+.btn-primary { background: var(--ink); color: var(--bg); }
+.btn-secondary { background: var(--surface-elev); color: var(--ink); border-color: var(--line-strong); }
+
+.stage-card {
+  background: var(--surface-elev); border: 1px solid var(--line); border-radius: 14px;
+  overflow: hidden; box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+}
+.grout-photo-box {
+  position: relative; width: 100%; aspect-ratio: 16 / 10; overflow: hidden;
+  background: var(--room-wall); cursor: zoom-in;
+}
+.grout-photo-box.zoomed { cursor: zoom-out; }
+.grout-photo {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  transform: scale(1); transform-origin: 50% 50%;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1); display: block;
+}
+.grout-photo-box.zoomed .grout-photo { transform: scale(1.62); }
+
+.zoom-toggle {
+  position: absolute; left: 12px; bottom: 12px; z-index: 3; width: 38px; height: 38px; padding: 0;
+  border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.36);
+  background: rgba(15, 17, 21, 0.56); color: #f8fafc;
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+  transition: transform 0.12s ease;
+}
+.zoom-toggle svg { width: 18px; height: 18px; display: block; }
+.zoom-toggle:active { transform: scale(0.92); }
+
+.photo-badge {
+  position: absolute; right: 12px; bottom: 12px; padding: 4px 8px; border-radius: 6px;
+  background: rgba(15, 17, 21, 0.62); color: #f3f5f8; font-size: 0.7rem; font-weight: 500;
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); pointer-events: none;
+}
+
+.grout-controls { background: var(--surface-elev); border-top: 1px solid var(--line); }
+.grout-row {
+  display: grid; grid-template-columns: 62px 1fr; align-items: center; gap: 8px;
+  padding: 7px 12px; border-bottom: 1px solid var(--line);
+}
+.grout-row:last-child { border-bottom: none; }
+.grout-row-label { font-size: 0.74rem; font-weight: 700; color: var(--ink-soft); white-space: nowrap; }
+.grout-opts { display: flex; gap: 6px; min-width: 0; }
+.g-opt {
+  flex: 1; min-width: 0; min-height: 36px; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  padding: 0 6px; border-radius: 6px; border: 1px solid var(--line-strong);
+  background: var(--bg); color: var(--ink-muted); font-family: var(--font-body);
+  font-size: 0.73rem; font-weight: 600; cursor: pointer; white-space: nowrap;
+}
+.g-opt.active { background: var(--accent-bg); border-color: var(--accent); color: var(--accent); }
+.swatch { width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.18); flex-shrink: 0; }
+
+.grout-note { padding: 12px 14px; font-size: 0.84rem; color: var(--ink-muted); border-top: 1px solid var(--line); word-break: keep-all; }
+.grout-note strong { color: var(--ink); }
+
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--line); background: var(--surface-elev); }
+.fact { padding: 14px 10px; text-align: center; border-right: 1px solid var(--line); }
+.fact:last-child { border-right: none; }
+.fact-label { font-size: 0.74rem; color: var(--ink-soft); }
+.fact-val { font-size: 0.9rem; font-weight: 700; color: var(--ink); margin-top: 2px; }
+
+section { padding: 40px 0; border-bottom: 1px solid var(--line); }
+.sec-title { font-size: 1.38rem; font-weight: 700; letter-spacing: -0.02em; }
+.sec-sub { margin-top: 6px; font-size: 0.92rem; color: var(--ink-muted); word-break: keep-all; }
+
+.rules-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 20px; }
+@media (min-width: 720px) { .rules-grid { grid-template-columns: repeat(3, 1fr); } }
+.rule-card { background: var(--surface-elev); border: 1px solid var(--line); border-radius: 10px; padding: 18px 16px; }
+.rule-num { font-size: 0.74rem; font-weight: 700; color: var(--accent); margin-bottom: 6px; }
+.rule-title { font-size: 1rem; font-weight: 700; color: var(--ink); margin-bottom: 8px; word-break: keep-all; }
+.rule-desc { font-size: 0.87rem; color: var(--ink-muted); line-height: 1.55; word-break: keep-all; }
+
+.spec-grid { display: grid; grid-template-columns: 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; margin-top: 20px; }
+@media (min-width: 640px) { .spec-grid { grid-template-columns: 1fr 1fr; } }
+.spec-cell { background: var(--surface-elev); padding: 18px 16px; }
+.spec-name { font-weight: 700; font-size: 0.98rem; color: var(--ink); margin-bottom: 6px; }
+.spec-desc { font-size: 0.87rem; color: var(--ink-muted); word-break: keep-all; line-height: 1.55; }
+
+.process-strip { margin-top: 16px; padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.process-title { font-size: 0.86rem; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+.process-steps { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 0.85rem; color: var(--ink-muted); }
+.process-arrow { color: var(--accent); font-weight: 700; }
+.process-note { margin-top: 8px; font-size: 0.82rem; color: var(--ink-soft); word-break: keep-all; }
+
+.table-wrap { margin-top: 18px; overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-elev); }
+table { width: 100%; border-collapse: collapse; font-size: 0.84rem; text-align: left; }
+th, td { padding: 11px 12px; border-bottom: 1px solid var(--line); word-break: keep-all; vertical-align: top; }
+th { background: var(--surface); font-weight: 700; color: var(--ink); white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+td { color: var(--ink-muted); }
+
+.space-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 20px; }
+@media (min-width: 640px) { .space-grid { grid-template-columns: 1fr 1fr; } }
+.space-card { background: var(--surface-elev); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+.space-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.space-name { font-weight: 700; font-size: 0.96rem; color: var(--ink); }
+.space-ctrl { font-size: 0.72rem; font-weight: 600; color: var(--accent); background: var(--accent-bg); padding: 3px 8px; border-radius: 999px; }
+.space-desc { font-size: 0.86rem; color: var(--ink-muted); word-break: keep-all; line-height: 1.55; }
+
+.site-list { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 20px; }
+@media (min-width: 640px) { .site-list { grid-template-columns: 1fr 1fr; } }
+.site-card {
+  background: var(--surface-elev); border: 1px solid var(--line); border-radius: 10px; padding: 16px;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+}
+.site-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.site-name { font-weight: 700; font-size: 0.98rem; color: var(--ink); }
+.site-area { font-size: 0.76rem; color: var(--ink-soft); white-space: nowrap; }
+.site-detail { font-size: 0.86rem; color: var(--ink-muted); word-break: keep-all; }
+.site-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+.site-tag { font-size: 0.74rem; font-weight: 600; color: var(--accent); }
+.site-link { font-size: 0.8rem; font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; min-height: 36px; display: inline-flex; align-items: center; }
+
+.check-group-label { font-size: 0.84rem; font-weight: 700; color: var(--ink); margin: 18px 0 8px; }
+.check-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+@media (min-width: 600px) { .check-grid { grid-template-columns: 1fr 1fr; } }
+.check-item {
+  min-height: 46px; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line-strong);
+  background: var(--surface-elev); color: var(--ink); font-family: var(--font-body); font-size: 0.86rem; font-weight: 500;
+  text-align: left; display: flex; align-items: center; gap: 10px; cursor: pointer;
+}
+.check-box {
+  width: 18px; height: 18px; border-radius: 4px; border: 1.5px solid var(--line-strong);
+  display: inline-flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700;
+  color: var(--accent-ink); flex-shrink: 0;
+}
+.check-item.selected { background: var(--accent-bg); border-color: var(--accent); color: var(--ink); font-weight: 600; }
+.check-item.selected .check-box { background: var(--accent); border-color: var(--accent); }
+
+.inquiry-box { margin-top: 18px; padding: 16px; background: var(--surface-elev); border: 1px solid var(--line); border-radius: 12px; }
+.inquiry-fields { display: grid; grid-template-columns: 1fr; gap: 10px; }
+@media (min-width: 640px) { .inquiry-fields { grid-template-columns: 1.4fr 0.7fr 1fr; } }
+.field label { display: block; font-size: 0.76rem; font-weight: 600; color: var(--ink-soft); margin-bottom: 4px; }
+.field input {
+  width: 100%; min-height: 44px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--line-strong);
+  background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 0.9rem;
+}
+.preview-msg {
+  margin-top: 14px; padding: 12px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line);
+  font-size: 0.84rem; color: var(--ink); white-space: pre-wrap; word-break: break-word; line-height: 1.55; user-select: all;
+}
+.inquiry-actions { margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.copy-feedback { font-size: 0.82rem; font-weight: 600; color: var(--accent); }
+
+.faq-list { margin-top: 16px; border-top: 1px solid var(--line); }
+.faq-item { border-bottom: 1px solid var(--line); }
+.faq-q {
+  width: 100%; min-height: 54px; padding: 14px 4px; border: none; background: transparent;
+  color: var(--ink); font-family: var(--font-body); font-size: 0.93rem; font-weight: 600;
+  text-align: left; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer;
+}
+.faq-plus { font-size: 1.2rem; color: var(--ink-soft); transition: transform 0.2s ease; flex-shrink: 0; }
+.faq-item.open .faq-plus { transform: rotate(45deg); color: var(--accent); }
+.faq-a { display: none; padding: 0 4px 16px; font-size: 0.88rem; color: var(--ink-muted); word-break: keep-all; line-height: 1.6; }
+.faq-item.open .faq-a { display: block; }
+
+footer { padding: 30px 0 24px; text-align: center; color: var(--ink-soft); font-size: 0.85rem; }
+footer strong { color: var(--ink); }
+.footer-links { margin-top: 10px; display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+.footer-links a { color: var(--ink-muted); text-decoration: underline; text-underline-offset: 3px; min-height: 44px; display: inline-flex; align-items: center; }
+
+.bottom-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+  background: color-mix(in srgb, var(--surface-elev) 95%, transparent);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--line-strong);
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+}
+.bottom-inner { max-width: 920px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.25fr; gap: 10px; }
+.bottom-inner .btn { width: 100%; min-height: 46px; padding: 0 12px; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a href="#top" class="brand" aria-label="Direct HOME&INTERIOR 줄눈">
+      <img class="brand-logo brand-logo-dark" src="logo-dark.png" alt="Direct HOME&INTERIOR">
+      <img class="brand-logo brand-logo-light" src="logo-light.png" alt="Direct HOME&INTERIOR">
+      <span class="brand-sub">줄눈</span>
+    </a>
+    <nav class="top-nav">
+      <a class="top-link" href="#rules">기준</a>
+      <a class="top-link" href="#materials">자재</a>
+      <a class="top-link" href="#sites">현장</a>
+      <a class="top-link" href="#checklist">체크</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1 class="hero-title">타일 사이 한 줄,<br>밑작업과 기준부터 다릅니다</h1>
+        <p class="hero-desc">대구·경북·경남 입주 전문 줄눈시공팀입니다. 타일 톤과 생활 공간에 맞춰 폴리우레아·에폭시를 교차 비교해 보시고 편하게 문의하세요.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://open.kakao.com/o/s2dBwu3i" target="_blank" rel="noopener">카카오톡 문의하기</a>
+          <a class="btn btn-secondary" href="tel:010-5877-3911">전화 010-5877-3911</a>
+        </div>
+      </div>
+
+      <div class="stage-card" aria-label="타일과 줄눈 교차 조합 미리보기">
+        <div class="grout-photo-box" id="groutPhotoBox" title="사진을 누르면 근접 확대됩니다">
+          <img class="grout-photo" id="groutImg" src="g-light-polypearl-light.jpg" alt="타일과 줄눈 교차 조합 예시 이미지">
+          <button class="zoom-toggle" id="zoomToggleBtn" type="button" aria-label="근접 확대">
+            <svg id="zoomIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              <line x1="11" y1="8" x2="11" y2="14"/>
+              <line x1="8" y1="11" x2="14" y2="11"/>
+            </svg>
+          </button>
+          <span class="photo-badge">예시 이미지 · 실제 현장과 다를 수 있음</span>
+        </div>
+        <div class="grout-controls">
+          <div class="grout-row">
+            <span class="grout-row-label">타일 색상</span>
+            <div class="grout-opts" id="optsTile">
+              <button class="g-opt active" data-val="light" type="button"><span class="swatch" style="background:#f3f4f2;"></span>밝은색</button>
+              <button class="g-opt" data-val="beige" type="button"><span class="swatch" style="background:#d2c4ae;"></span>베이지</button>
+              <button class="g-opt" data-val="dark" type="button"><span class="swatch" style="background:#858b92;"></span>어두운색</button>
+            </div>
+          </div>
+          <div class="grout-row">
+            <span class="grout-row-label">줄눈 계열</span>
+            <div class="grout-opts" id="optsType">
+              <button class="g-opt active" data-val="polypearl" type="button">유광/펄</button>
+              <button class="g-opt" data-val="poly" type="button">유광/무펄</button>
+              <button class="g-opt" data-val="epoxy" type="button">에폭시/무펄,무광</button>
+            </div>
+          </div>
+          <div class="grout-row">
+            <span class="grout-row-label">줄눈 색상</span>
+            <div class="grout-opts" id="optsColor">
+              <button class="g-opt active" data-val="light" type="button"><span class="swatch" style="background:#f3f4f2;"></span>밝은색</button>
+              <button class="g-opt" data-val="beige" type="button"><span class="swatch" style="background:#d2c4ae;"></span>베이지</button>
+              <button class="g-opt" data-val="dark" type="button"><span class="swatch" style="background:#858b92;"></span>어두운색</button>
+            </div>
+          </div>
+        </div>
+        <div class="grout-note" id="groutNote"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="facts">
+    <div class="fact">
+      <div class="fact-label">폴리우레아</div>
+      <div class="fact-val">유광/펄 · 유광/무펄</div>
+    </div>
+    <div class="fact">
+      <div class="fact-label">에폭시</div>
+      <div class="fact-val">케라폭시 · 빅라이언</div>
+    </div>
+    <div class="fact">
+      <div class="fact-label">활동 지역</div>
+      <div class="fact-val">대구·경북·경남</div>
+    </div>
+  </div>
+
+  <section id="rules">
+    <div class="wrap">
+      <h2 class="sec-title">시공 전 먼저 말씀드리는 기준</h2>
+      <p class="sec-sub">다른 곳과 비교하거나 장담하지 않습니다. 저희가 지키는 최소한의 원칙만 먼저 설명드립니다.</p>
+      <div class="rules-grid">
+        <div class="rule-card">
+          <div class="rule-num">01</div>
+          <div class="rule-title">사진만으로는 차이를 알기 어렵습니다</div>
+          <div class="rule-desc">줄눈은 첫날 완성 사진만 보면 비슷해 보입니다. 실제 내구성은 보이지 않는 제거 깊이와 잔여물 청소, 배합·양생에서 갈립니다.</div>
+        </div>
+        <div class="rule-card">
+          <div class="rule-num">02</div>
+          <div class="rule-title">현장 타일 상태부터 확인합니다</div>
+          <div class="rule-desc">단차, 백시멘트 강도, 습기, 거주 여부에 따라 작업 난이도와 결과가 달라질 수 있어 시공 전 한계와 주의사항부터 말씀드립니다.</div>
+        </div>
+        <div class="rule-card">
+          <div class="rule-num">03</div>
+          <div class="rule-title">비교 대신 저희 기준을 지킵니다</div>
+          <div class="rule-desc">어떤 자재와 공정으로 작업하는지 투명하게 설명드리고, 문제 생겼을 때 연락 피하지 않고 다시 확인하는 약속을 지킵니다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="materials">
+    <div class="wrap">
+      <h2 class="sec-title">폴리우레아 · 에폭시 자재 안내</h2>
+      <p class="sec-sub">큰 계열부터 나누고, 그 안에서 광택감·일정·예산에 맞춰 제품을 선택합니다.</p>
+
+      <div class="spec-grid">
+        <div class="spec-cell">
+          <div class="spec-name">폴리우레아 계열 (유광/펄 · 유광/무펄)</div>
+          <div class="spec-desc">현장에서 안료를 배합해 타일 톤을 세밀하게 맞춥니다. 표면의 매끈한 <strong>광택감</strong>이 큰 특징이며, 경화가 빨라 일정이 촉박하거나 합리적 예산을 원할 때 적합합니다. 다만 락스나 거친 솔 청소에는 주의가 필요합니다.</div>
+        </div>
+        <div class="spec-cell">
+          <div class="spec-name">에폭시 계열 (무펄 · 무광)</div>
+          <div class="spec-desc"><strong>이태리 마페이(MAPEI) 케라폭시</strong>(국제 규격 EN 13888 RG·고강도 내화학성·정석 장기 내구성)와 <strong>독일 쿠아리(Quari) 빅라이언</strong>(5세대 친수성 수소화 에폭시·저황변·24시간 물 사용·고운 입자)으로 구분해 제안합니다.</div>
+        </div>
+        <div class="spec-cell">
+          <div class="spec-name">실리콘 오염방지 코팅</div>
+          <div class="spec-desc">욕실·세면대·주방 아일랜드 주변 실리콘의 변색과 곰팡이를 막습니다. 타일 톤에 맞춰 화이트 무펄·펄로 깔끔하게 마감합니다.</div>
+        </div>
+        <div class="spec-cell">
+          <div class="spec-name">거주 후 이사 · 기존 줄눈 재시공</div>
+          <div class="spec-desc">신축 입주뿐 아니라 거주하던 집, 구축 리모델링, 기존 줄눈을 타일 손상 없이 걷어내는 재시공까지 현장을 보고 진행합니다.</div>
+        </div>
+      </div>
+
+      <div class="process-strip">
+        <div class="process-title">완성을 결정하는 밑작업 3단계</div>
+        <div class="process-steps">
+          <span>① 기존 백시멘트·구 줄눈 제거 (타일 깊이 2/3 확보)</span><span class="process-arrow">→</span>
+          <span>② 잔여물 정밀 청소</span><span class="process-arrow">→</span>
+          <span>③ 파인 곳 메꿈 평탄화</span><span class="process-arrow">→</span>
+          <span>④ 시공 및 제품별 양생</span>
+        </div>
+        <div class="process-note">표면만 얇게 덮으면 금방 들뜨거나 변색이 올라옵니다. 파내고 비우는 밑작업이 핵심입니다.</div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>구분</th>
+              <th>마감 느낌</th>
+              <th>경보행</th>
+              <th>물 · 세제 사용</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>폴리우레아</strong><br>(유광/펄 · 무펄)</td>
+              <td>매끈한 광택감<br>안료 톤 매칭</td>
+              <td>약 5~10시간</td>
+              <td>1일 내 사용<br>(락스·거친 솔 주의)</td>
+            </tr>
+            <tr>
+              <td><strong>쿠아리 빅라이언</strong><br>(에폭시 · 무광)</td>
+              <td>고운 입자 · 저황변<br>차분한 무광</td>
+              <td>약 6시간</td>
+              <td>물 24시간 후<br>세제 96시간 후 권장</td>
+            </tr>
+            <tr>
+              <td><strong>마페이 케라폭시</strong><br>(에폭시 · 무광)</td>
+              <td>석재 느낌 · 고강도<br>정석 무광</td>
+              <td>24시간</td>
+              <td>일반 사용 4일(96시간)<br>상시 침수 10일</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="guide">
+    <div class="wrap">
+      <h2 class="sec-title">공간별 추천 방향</h2>
+      <p class="sec-sub">정답은 아니지만, 실제 현장에서 가장 무난하게 선택하시는 조합 기준입니다.</p>
+      <div class="space-grid">
+        <div class="space-card">
+          <div class="space-head">
+            <span class="space-name">욕실 바닥 · 벽면</span>
+            <span class="space-ctrl">물 사용 많음</span>
+          </div>
+          <p class="space-desc">장기 거주나 물때·청소 걱정을 줄이시려면 비흡수·내화학성이 강한 에폭시(무광)를 많이 보십니다. 화사한 분위기나 빠른 일정을 원하시면 폴리우레아 펄/무펄도 선택합니다.</p>
+        </div>
+        <div class="space-card">
+          <div class="space-head">
+            <span class="space-name">거실 · 주방 포쉐린</span>
+            <span class="space-ctrl">일체감 중시</span>
+          </div>
+          <p class="space-desc">넓은 면적이라 타일과 반 톤 차이 나는 유사 톤(무광 에폭시 또는 무펄 폴리우레아)으로 이어 붙인 듯 깔끔하게 맞추는 경우가 많습니다.</p>
+        </div>
+        <div class="space-card">
+          <div class="space-head">
+            <span class="space-name">현관 · 베란다</span>
+            <span class="space-ctrl">오염 대비</span>
+          </div>
+          <p class="space-desc">흙먼지와 신발 자국이 많은 곳이라 밝은 색보다는 진회색·브라운 등 어두운 톤을 골라 오염 티를 줄이는 편입니다.</p>
+        </div>
+        <div class="space-card">
+          <div class="space-head">
+            <span class="space-name">실리콘 구간</span>
+            <span class="space-ctrl">변색 방지</span>
+          </div>
+          <p class="space-desc">욕조·세면대·변기 테두리, 주방 상판 실리콘은 곰팡이가 잘 피는 곳이라 오염방지 코팅을 함께 묶는 경우가 많습니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sites">
+    <div class="wrap">
+      <h2 class="sec-title">주요 줄눈 시공 현장</h2>
+      <p class="sec-sub">블로그에 기록된 실제 시공 사례입니다. 카드를 눌러 상세 후기를 볼 수 있습니다.</p>
+      <div class="site-list">
+        <article class="site-card">
+          <div>
+            <div class="site-top">
+              <div class="site-name">더팰리스트데시앙</div>
+              <div class="site-area">대구</div>
+            </div>
+            <p class="site-detail">현관·베란다 폴리우레아 진회색 무펄, 거실 포쉐린·욕실 바닥/벽면 에폭시(마페이 케라폭시 110번 연회색) 무광 마감</p>
+          </div>
+          <div class="site-meta">
+            <span class="site-tag">에폭시 · 폴리우레아</span>
+            <a class="site-link" href="https://blog.naver.com/chzh0881/224390348085" target="_blank" rel="noopener">블로그 보기</a>
+          </div>
+        </article>
+        <article class="site-card">
+          <div>
+            <div class="site-top">
+              <div class="site-name">수성 범어W</div>
+              <div class="site-area">대구</div>
+            </div>
+            <p class="site-detail">2년 거주 후 이사 현장. 폴리우레아 베이지·브라운 무펄 톤 매칭, 실리콘 오염방지 화이트 무펄</p>
+          </div>
+          <div class="site-meta">
+            <span class="site-tag">폴리우레아 무펄</span>
+            <a class="site-link" href="https://blog.naver.com/chzh0881/224367884082" target="_blank" rel="noopener">블로그 보기</a>
+          </div>
+        </article>
+        <article class="site-card">
+          <div>
+            <div class="site-top">
+              <div class="site-name">힐스테이트 황금역 리저브</div>
+              <div class="site-area">대구</div>
+            </div>
+            <p class="site-detail">복도·주방·거실 포쉐린타일 폴리우레아 베이지 무펄, 현관 브라운 무펄, 욕실 벽면 순은화이트 펄</p>
+          </div>
+          <div class="site-meta">
+            <span class="site-tag">폴리우레아 펄·무펄</span>
+            <a class="site-link" href="https://blog.naver.com/chzh0881/224380688712" target="_blank" rel="noopener">블로그 보기</a>
+          </div>
+        </article>
+        <article class="site-card">
+          <div>
+            <div class="site-top">
+              <div class="site-name">남울산 노르웨이숲</div>
+              <div class="site-area">경남권</div>
+            </div>
+            <p class="site-detail">현관·욕실 바닥 에폭시(마페이 케라폭시 110번 연회색), 베란다·세탁실 폴리우레아 브라운 펄, 실리콘 오염방지</p>
+          </div>
+          <div class="site-meta">
+            <span class="site-tag">에폭시 · 폴리우레아</span>
+            <a class="site-link" href="https://blog.naver.com/chzh0881/224387733865" target="_blank" rel="noopener">블로그 보기</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="checklist">
+    <div class="wrap">
+      <h2 class="sec-title">줄눈 간편 상담 체크리스트</h2>
+      <p class="sec-sub">관심 있는 항목을 눌러 두시면 문자·카톡에 바로 붙여넣을 수 있는 문의 문구를 만들어 드립니다.</p>
+
+      <div class="check-group-label">계열 · 시공 항목</div>
+      <div class="check-grid">
+        <button class="check-item" data-key="gchk_poly_pearl" data-label="폴리우레아 (유광/펄)" type="button"><span class="check-box"></span>폴리우레아 (유광/펄)</button>
+        <button class="check-item" data-key="gchk_poly_matte" data-label="폴리우레아 (유광/무펄)" type="button"><span class="check-box"></span>폴리우레아 (유광/무펄)</button>
+        <button class="check-item" data-key="gchk_epoxy_kera" data-label="에폭시 · 이태리 마페이 케라폭시" type="button"><span class="check-box"></span>에폭시 · 이태리 마페이 케라폭시</button>
+        <button class="check-item" data-key="gchk_epoxy_lion" data-label="에폭시 · 독일 쿠아리 빅라이언" type="button"><span class="check-box"></span>에폭시 · 독일 쿠아리 빅라이언</button>
+        <button class="check-item" data-key="gchk_silicone" data-label="실리콘 오염방지 코팅" type="button"><span class="check-box"></span>실리콘 오염방지 코팅</button>
+        <button class="check-item" data-key="gchk_redo" data-label="기존 줄눈 재시공 · 거주 집" type="button"><span class="check-box"></span>기존 줄눈 재시공 · 거주 집</button>
+      </div>
+
+      <div class="inquiry-box">
+        <div class="inquiry-fields">
+          <div class="field">
+            <label for="aptInput">아파트 / 현장명</label>
+            <input id="aptInput" type="text" placeholder="예: 더팰리스트데시앙">
+          </div>
+          <div class="field">
+            <label for="sizeInput">평수</label>
+            <input id="sizeInput" type="text" placeholder="예: 34평">
+          </div>
+          <div class="field">
+            <label for="dateInput">입주·시공 희망 시기</label>
+            <input id="dateInput" type="text" placeholder="예: 2월 초, 미정">
+          </div>
+        </div>
+        <div class="preview-msg" id="previewMsg"></div>
+        <div class="inquiry-actions">
+          <a class="btn btn-primary" id="smsBtn" href="sms:010-5877-3911">문자로 보내기</a>
+          <button class="btn btn-secondary" id="copyBtn" type="button">문구 복사</button>
+          <a class="btn btn-secondary" href="https://open.kakao.com/o/s2dBwu3i" target="_blank" rel="noopener">카톡 오픈채팅</a>
+          <a class="btn btn-secondary" href="tel:010-5877-3911">전화</a>
+          <span class="copy-feedback" id="copyFeedback"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2 class="sec-title">자주 묻는 질문</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" type="button">폴리우레아와 에폭시 줄눈은 뭐가 다른가요?<span class="faq-plus">+</span></button>
+          <div class="faq-a">폴리우레아(유광/펄·무펄)는 매끈한 광택감과 현장 안료 배합으로 타일 톤 매칭이 쉽고 경화가 빨라 합리적 예산·짧은 일정에 유리합니다. 다만 락스나 거친 솔 청소에는 취약할 수 있습니다. 에폭시(무펄·무광: 마페이 케라폭시·쿠아리 빅라이언)는 비흡수성·고강도·내화학성이 뛰어나 물 사용이 많은 욕실이나 장기 거주 공간에 강합니다.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">마페이 케라폭시와 쿠아리 빅라이언의 차이는 뭔가요?<span class="faq-plus">+</span></button>
+          <div class="faq-a">둘 다 에폭시 계열이지만 성격이 조금 다릅니다. 이태리 마페이 케라폭시는 국제 규격(EN 13888 RG)과 오랜 검증을 거친 정석 프리미엄으로 경보행 24시간·일반 사용 4일(96시간)이 필요합니다. 독일 쿠아리 빅라이언은 5세대 친수성 수소화 에폭시로 입자가 곱고 저황변·빠른 경화(6시간 경보행·24시간 물 사용, 세제 청소는 96시간 후 권장)가 강점입니다.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">업체마다 견적 차이가 많이 나는데 왜 그런가요?<span class="faq-plus">+</span></button>
+          <div class="faq-a">다른 곳의 작업 방식을 비교해 드리긴 어렵지만, 일반적으로 백시멘트 제거 깊이, 잔여물 청소 시간, 사용 자재의 정품·배합 여부, 사후 대응 범위에서 차이가 발생합니다. 저희는 견적 전에 어떤 자재와 공정으로 진행하는지부터 투명하게 안내해 드립니다.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">사람이 살던 집이나 기존 줄눈 재시공도 가능한가요?<span class="faq-plus">+</span></button>
+          <div class="faq-a">네, 가능합니다. 다만 표면만 덮으면 변색이 다시 올라오므로, 기존 백시멘트나 굳은 구 줄눈을 타일 손상 없이 걷어내고 청소·메꿈 밑작업을 충분히 진행한 뒤 시공합니다.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">시공 후 물 사용과 환기는 언제부터 하나요?<span class="faq-plus">+</span></button>
+          <div class="faq-a">폴리우레아는 5~10시간~1일 내 사용, 쿠아리 빅라이언은 24시간 후 물 사용(세제 96시간 후), 마페이 케라폭시는 24시간 경보행·4일(96시간) 후 일반 사용을 기준으로 안내해 드립니다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img class="footer-logo footer-logo-dark" src="logo-dark.png" alt="Direct HOME&INTERIOR">
+    <img class="footer-logo footer-logo-light" src="logo-light.png" alt="Direct HOME&INTERIOR">
+    <div><strong>다이렉트홈케어 · 줄눈시공팀</strong></div>
+    <div style="margin-top:4px;">대구·경북·경남 입주 전문 시공 · 010-5877-3911</div>
+    <div class="footer-links">
+      <a href="https://open.kakao.com/o/s2dBwu3i" target="_blank" rel="noopener">카카오톡 오픈채팅</a>
+      <a href="tel:010-5877-3911">전화 문의</a>
+      <a href="https://blog.naver.com/chzh0881" target="_blank" rel="noopener">네이버 블로그</a>
+    </div>
+  </div>
+</footer>
+
+<div class="bottom-bar">
+  <div class="bottom-inner">
+    <a class="btn btn-secondary" href="tel:010-5877-3911">전화 상담</a>
+    <a class="btn btn-primary" href="#checklist">체크 후 문자 문의</a>
+  </div>
+</div>
+
+<script>
+(function() {
+  const groutState = { tile: 'light', type: 'polypearl', color: 'light' };
+  const tileNames = { light: '밝은 타일', beige: '베이지 타일', dark: '어두운 타일' };
+  const typeNames = {
+    polypearl: '폴리우레아(유광/펄)',
+    poly: '폴리우레아(유광/무펄)',
+    epoxy: '에폭시(무펄·무광)'
+  };
+  const colorNames = { light: '밝은색', beige: '베이지', dark: '어두운색' };
+  const groutImg = document.getElementById('groutImg');
+  const groutNote = document.getElementById('groutNote');
+  const groutPhotoBox = document.getElementById('groutPhotoBox');
+  const zoomToggleBtn = document.getElementById('zoomToggleBtn');
+  const zoomIcon = document.getElementById('zoomIcon');
+
+  function setGroutZoom(on) {
+    groutPhotoBox.classList.toggle('zoomed', on);
+    zoomToggleBtn.setAttribute('aria-label', on ? '축소' : '근접 확대');
+    zoomIcon.innerHTML = on
+      ? '<circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/>'
+      : '<circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/>';
+  }
+
+  zoomToggleBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setGroutZoom(!groutPhotoBox.classList.contains('zoomed'));
+  });
+  groutPhotoBox.addEventListener('click', () => {
+    setGroutZoom(!groutPhotoBox.classList.contains('zoomed'));
+  });
+
+  function updateGrout() {
+    groutImg.src = `g-${groutState.tile}-${groutState.type}-${groutState.color}.jpg`;
+    const toneDesc = groutState.tile === groutState.color
+      ? '타일과 같은 계열로 맞춰 이질감 없이 깔끔한 일체감을 줍니다.'
+      : '타일과 대비되는 색으로 선의 윤곽과 포인트를 또렷하게 살려 줍니다.';
+    const matDesc = groutState.type === 'polypearl'
+      ? '폴리우레아 특유의 <strong>광택감</strong>에 은은한 펄 입자가 더해져 화사한 느낌을 줍니다.'
+      : groutState.type === 'poly'
+        ? '펄 없이도 표면의 매끈한 <strong>광택감</strong>이 살아 있으며 경화가 빠릅니다.'
+        : '광택 없이 차분한 <strong>무광·세밀</strong> 마감으로 비흡수·내구성에 강합니다.';
+    groutNote.innerHTML = `<strong>${tileNames[groutState.tile]} × ${typeNames[groutState.type]} ${colorNames[groutState.color]}</strong> — ${toneDesc} ${matDesc}`;
+  }
+
+  function bindRow(id, key) {
+    const c = document.getElementById(id);
+    if (!c) return;
+    c.querySelectorAll('.g-opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        groutState[key] = btn.dataset.val;
+        c.querySelectorAll('.g-opt').forEach(b => b.classList.toggle('active', b === btn));
+        updateGrout();
+      });
+    });
+  }
+  bindRow('optsTile', 'tile');
+  bindRow('optsType', 'type');
+  bindRow('optsColor', 'color');
+  updateGrout();
+
+  ['light', 'beige', 'dark'].forEach(t => {
+    ['polypearl', 'poly', 'epoxy'].forEach(m => {
+      ['light', 'beige', 'dark'].forEach(c => {
+        const im = new Image();
+        im.src = `g-${t}-${m}-${c}.jpg`;
+      });
+    });
+  });
+
+  const checkItems = document.querySelectorAll('.check-item');
+  const aptInput = document.getElementById('aptInput');
+  const sizeInput = document.getElementById('sizeInput');
+  const dateInput = document.getElementById('dateInput');
+  const previewMsg = document.getElementById('previewMsg');
+  const copyBtn = document.getElementById('copyBtn');
+  const copyFeedback = document.getElementById('copyFeedback');
+
+  function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+  function restoreChecklist() {
+    checkItems.forEach(item => {
+      const isOn = safeGet(item.dataset.key) === '1';
+      item.classList.toggle('selected', isOn);
+      item.querySelector('.check-box').textContent = isOn ? '✓' : '';
+    });
+    const apt = safeGet('g_apt');
+    const size = safeGet('g_size');
+    const dt = safeGet('g_date');
+    if (apt !== null) aptInput.value = apt;
+    if (size !== null) sizeInput.value = size;
+    if (dt !== null) dateInput.value = dt;
+  }
+
+  const smsBtn = document.getElementById("smsBtn");
+  function updatePreview() {
+    const picked = [];
+    checkItems.forEach(item => { if (item.classList.contains('selected')) picked.push(item.dataset.label); });
+    const apt = aptInput.value.trim() || '(미입력)';
+    const size = sizeInput.value.trim() || '(미입력)';
+    const dt = dateInput.value.trim() || '(미입력)';
+    const listText = picked.length ? picked.map(x => '- ' + x).join('\n') : '- (관심 항목을 위에서 선택해 주세요)';
+    const msg = `안녕하세요, 다이렉트홈케어 줄눈 시공 문의드립니다.\n• 현장/아파트: ${apt}\n• 평수: ${size}\n• 희망 시기: ${dt}\n• 관심 항목:\n${listText}`;
+    previewMsg.textContent = msg;
+    if (smsBtn) {
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+      const sep = isIOS ? "&body=" : "?body=";
+      smsBtn.setAttribute("href", "sms:010-5877-3911" + sep + encodeURIComponent(msg));
+    }
+  }
+
+  checkItems.forEach(item => {
+    item.addEventListener('click', () => {
+      const next = !item.classList.contains('selected');
+      item.classList.toggle('selected', next);
+      item.querySelector('.check-box').textContent = next ? '✓' : '';
+      safeSet(item.dataset.key, next ? '1' : '0');
+      updatePreview();
+    });
+  });
+
+  [[aptInput, 'g_apt'], [sizeInput, 'g_size'], [dateInput, 'g_date']].forEach(([el, key]) => {
+    el.addEventListener('input', () => { safeSet(key, el.value); updatePreview(); });
+  });
+
+  copyBtn.addEventListener('click', async () => {
+    const txt = previewMsg.textContent;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(txt);
+        copyFeedback.textContent = '복사됐어요! 카톡이나 문자에 붙여넣으세요.';
+        setTimeout(() => { copyFeedback.textContent = ''; }, 3500);
+        return;
+      }
+    } catch (e) {}
+    try {
+      const range = document.createRange();
+      range.selectNodeContents(previewMsg);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      copyFeedback.textContent = '선택됐어요! 길게 눌러 복사하세요.';
+    } catch (e) {
+      copyFeedback.textContent = '위 문구를 길게 눌러 복사해 주세요.';
+    }
+    setTimeout(() => { copyFeedback.textContent = ''; }, 4000);
+  });
+
+  restoreChecklist();
+  updatePreview();
+
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => { btn.closest('.faq-item').classList.toggle('open'); });
+  });
+})();
+</script>
+</body>
+</html>
