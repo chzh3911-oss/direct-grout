@@ -196,6 +196,17 @@ body {
 
 .grout-note { padding: 12px 14px; font-size: 0.84rem; color: var(--ink-muted); border-top: 1px solid var(--line); word-break: keep-all; }
 .grout-note strong { color: var(--ink); }
+.grout-save-wrap { padding: 0 12px 12px; background: var(--surface-elev); }
+.grout-save-btn {
+  width: 100%; min-height: 44px; border-radius: 9px; border: 1.5px solid var(--accent);
+  background: var(--accent-bg); color: var(--accent);
+  font-family: var(--font-body); font-size: 0.84rem; font-weight: 700;
+  cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  transition: transform 0.1s ease, background 0.16s ease, color 0.16s ease;
+}
+.grout-save-btn:hover { background: var(--accent); color: var(--accent-ink); }
+.grout-save-btn:active { transform: scale(0.97); }
+.grout-save-feedback { margin-top: 6px; text-align: center; font-size: 0.76rem; font-weight: 600; color: var(--accent); min-height: 1.1em; }
 
 .facts { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--line); background: var(--surface-elev); }
 .fact { padding: 14px 10px; text-align: center; border-right: 1px solid var(--line); }
@@ -430,6 +441,10 @@ footer strong { color: var(--ink); }
           </div>
         </div>
         <div class="grout-note" id="groutNote"></div>
+        <div class="grout-save-wrap">
+          <button class="grout-save-btn" id="saveComboBtn" type="button">이 조합 체크리스트에 담기 ↓</button>
+          <div class="grout-save-feedback" id="saveComboFeedback"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -467,7 +482,7 @@ footer strong { color: var(--ink); }
         <div class="rule-card">
           <div class="rule-num">03</div>
           <div class="rule-title">비교 대신 저희 기준을 지킵니다</div>
-          <div class="rule-desc">어떤 자재와 공정으로 작업하는지 투명하게 설명드리고, 문제 생겼을 때 연락 피하지 않고 다시 확인하는 약속을 지킵니다.</div>
+          <div class="rule-desc">어떤 자재와 공정으로 작업하는지 투명하게 설명드리고, <strong>시공 후 3년 무상 A/S</strong>로 문제 생겼을 때 연락 피하지 않고 다시 확인하는 약속을 지킵니다.</div>
         </div>
       </div>
     </div>
@@ -488,8 +503,8 @@ footer strong { color: var(--ink); }
           <div class="spec-desc"><strong>이태리 마페이(MAPEI) 케라폭시</strong>(국제 규격 EN 13888 RG·고강도 내화학성·정석 장기 내구성)와 <strong>독일 쿠아리(Quari) 빅라이언</strong>(5세대 친수성 수소화 에폭시·저황변·24시간 물 사용·고운 입자)으로 구분해 제안합니다.</div>
         </div>
         <div class="spec-cell">
-          <div class="spec-name">실리콘 오염방지 코팅</div>
-          <div class="spec-desc">욕실·세면대·주방 아일랜드 주변 실리콘의 변색과 곰팡이를 막습니다. 타일 톤에 맞춰 화이트 무펄·펄로 깔끔하게 마감합니다.</div>
+          <div class="spec-name">밑작업 체크포인트</div>
+          <div class="spec-desc">기존 백시멘트·구 줄눈은 타일 깊이 2/3까지 균일하게 제거하고, 잔여 분진과 습기를 비운 뒤 파인 곳을 평탄하게 메꿔 시공합니다. 첫날 사진이 아니라 몇 년 뒤 내구성을 좌우하는 과정입니다.</div>
         </div>
         <div class="spec-cell">
           <div class="spec-name">거주 후 이사 · 기존 줄눈 재시공</div>
@@ -719,6 +734,10 @@ footer strong { color: var(--ink); }
           <div class="faq-a">네, 가능합니다. 다만 표면만 덮으면 변색이 다시 올라오므로, 기존 백시멘트나 굳은 구 줄눈을 타일 손상 없이 걷어내고 청소·메꿈 밑작업을 충분히 진행한 뒤 시공합니다.</div>
         </div>
         <div class="faq-item">
+          <button class="faq-q" type="button">시공 후 문제가 생기면 A/S는 어떻게 되나요?<span class="faq-plus">+</span></button>
+          <div class="faq-a">시공 후 들뜸·이격 등 시공상 문제가 생기면 사진으로 먼저 확인한 뒤, <strong>3년 무상 A/S 기준</strong>에 따라 재방문해 조치해 드립니다. (외부 충격이나 락스 등 관리 주의사항 위반으로 인한 손상은 별도로 안내해 드립니다.)</div>
+        </div>
+        <div class="faq-item">
           <button class="faq-q" type="button">시공 후 물 사용과 환기는 언제부터 하나요?<span class="faq-plus">+</span></button>
           <div class="faq-a">폴리우레아는 5~10시간~1일 내 사용, 쿠아리 빅라이언은 24시간 후 물 사용(세제 96시간 후), 마페이 케라폭시는 24시간 경보행·4일(96시간) 후 일반 사용을 기준으로 안내해 드립니다.</div>
         </div>
@@ -879,6 +898,38 @@ footer strong { color: var(--ink); }
 
   restoreChecklist();
   updatePreview();
+
+  const saveComboBtn = document.getElementById('saveComboBtn');
+  const saveComboFeedback = document.getElementById('saveComboFeedback');
+  if (saveComboBtn) {
+    saveComboBtn.addEventListener('click', () => {
+      const keyMap = { polypearl: 'gchk_poly_pearl', poly: 'gchk_poly_matte' };
+      const targetKey = keyMap[groutState.type];
+      if (targetKey) {
+        const el = document.querySelector(`.check-item[data-key="${targetKey}"]`);
+        if (el) {
+          el.classList.add('selected');
+          el.querySelector('.check-box').textContent = '✓';
+          safeSet(targetKey, '1');
+        }
+      }
+      const comboLine = `희망 조합: ${tileNames[groutState.tile]} × ${typeNames[groutState.type]} ${colorNames[groutState.color]}`;
+      const cur = reqInput.value.trim();
+      const lines = cur ? cur.split('\n').filter(l => !l.trim().startsWith('희망 조합:')) : [];
+      lines.unshift(comboLine);
+      reqInput.value = lines.join('\n');
+      safeSet('g_req', reqInput.value);
+      updatePreview();
+      if (saveComboFeedback) {
+        saveComboFeedback.textContent = targetKey
+          ? '담겼어요! 아래 체크리스트와 요청사항에 자동 입력됐습니다.'
+          : '요청사항에 담겼어요! 아래에서 케라폭시·빅라이언을 선택해 주세요.';
+        setTimeout(() => { saveComboFeedback.textContent = ''; }, 4500);
+      }
+      const chkSec = document.getElementById('checklist');
+      if (chkSec) chkSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
 
   document.querySelectorAll('.faq-q').forEach(btn => {
     btn.addEventListener('click', () => { btn.closest('.faq-item').classList.toggle('open'); });
