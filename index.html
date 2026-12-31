@@ -399,7 +399,7 @@ footer strong { color: var(--ink); }
 
       <div class="stage-card" aria-label="타일과 줄눈 교차 조합 미리보기">
         <div class="grout-photo-box" id="groutPhotoBox" title="사진을 누르면 근접 확대됩니다">
-          <img class="grout-photo" id="groutImg" src="g-light-polypearl-light.jpg" alt="타일과 줄눈 교차 조합 예시 이미지">
+          <img class="grout-photo" id="groutImg" src="g-light-polypearl-light.jpg?v=20261231b" alt="타일과 줄눈 교차 조합 예시 이미지">
           <button class="zoom-toggle" id="zoomToggleBtn" type="button" aria-label="근접 확대">
             <svg id="zoomIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="11" cy="11" r="7"/>
@@ -800,7 +800,7 @@ footer strong { color: var(--ink); }
   });
 
   function updateGrout() {
-    groutImg.src = `g-${groutState.tile}-${groutState.type}-${groutState.color}.jpg`;
+    groutImg.src = `g-${groutState.tile}-${groutState.type}-${groutState.color}.jpg?v=20261231b`;
     const toneDesc = groutState.tile === groutState.color
       ? '타일과 같은 계열로 맞춰 이질감 없이 깔끔한 일체감을 줍니다.'
       : '타일과 대비되는 색으로 선의 윤곽과 포인트를 또렷하게 살려 줍니다.';
@@ -832,7 +832,7 @@ footer strong { color: var(--ink); }
     ['polypearl', 'poly', 'epoxy'].forEach(m => {
       ['light', 'beige', 'dark'].forEach(c => {
         const im = new Image();
-        im.src = `g-${t}-${m}-${c}.jpg`;
+        im.src = `g-${t}-${m}-${c}.jpg?v=20261231b`;
       });
     });
   });
